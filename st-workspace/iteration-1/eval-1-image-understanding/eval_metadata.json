@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "image-understanding",
+  "prompt": "帮我分析这张截图，看看有什么可以优化的地方：https://example.com/ui-screenshot.png",
+  "assertions": []
+}

@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "keyframe-video",
+  "prompt": "我有两张关键帧图片，帮我生成一个从第一帧到第二帧的平滑过渡视频，保持角色一致性和自然运镜：https://example.com/kf1.png, https://example.com/kf2.png",
+  "assertions": []
+}

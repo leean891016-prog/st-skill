@@ -1,0 +1,23 @@
+{
+  "skill_name": "st",
+  "evals": [
+    {
+      "id": 1,
+      "name": "图片理解",
+      "prompt": "帮我分析这张截图，看看有什么可以优化的地方：https://example.com/ui-screenshot.png",
+      "expected_output": "skill 调用 agnes-2.0-flash 进行图片分析，使用 content 数组格式同时传入 text 和 image_url"
+    },
+    {
+      "id": 2,
+      "name": "文生图",
+      "prompt": "帮我生成一张产品宣传图，要求是一个玻璃杯放在白色背景上，商业摄影风格，柔和灯光",
+      "expected_output": "skill 调用 agnes-image-2.0-flash 生成图片，prompt 经过优化包含主体、场景、风格、光照等要素，response_format 放在 extra_body 中"
+    },
+    {
+      "id": 3,
+      "name": "关键帧视频",
+      "prompt": "我有两张关键帧图片，帮我生成一个从第一帧到第二帧的平滑过渡视频，保持角色一致性和自然运镜：https://example.com/kf1.png, https://example.com/kf2.png",
+      "expected_output": "skill 调用 agnes-video-v2.0 创建关键帧动画任务，image 数组放在 extra_body 中，mode 设置为 keyframes，返回 video_id 和 task_id"
+    }
+  ]
+}

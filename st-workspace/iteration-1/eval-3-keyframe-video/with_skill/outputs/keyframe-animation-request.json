@@ -1,0 +1,52 @@
+{
+  "task": "关键帧动画 - 两帧平滑过渡视频",
+  "input_keyframes": [
+    "https://example.com/kf1.png",
+    "https://example.com/kf2.png"
+  ],
+  "optimized_prompt": "从第一帧角色姿态平滑过渡到第二帧角色姿态，保持角色身份、服装和场景背景完全一致，运镜自然流畅，无跳跃感",
+  "api_request": {
+    "method": "POST",
+    "url": "https://apihub.agnes-ai.com/agnesapi",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer $ANGES_AI_API_KEY"
+    },
+    "body": {
+      "model": "agnes-video-v2.0",
+      "prompt": "从第一帧角色姿态平滑过渡到第二帧角色姿态，保持角色身份、服装和场景背景完全一致，运镜自然流畅，无跳跃感",
+      "extra_body": {
+        "image": [
+          "https://example.com/kf1.png",
+          "https://example.com/kf2.png"
+        ],
+        "mode": "keyframes"
+      },
+      "num_frames": 121,
+      "frame_rate": 24
+    }
+  },
+  "parameter_explanation": {
+    "model": "agnes-video-v2.0 - 视频生成模型",
+    "prompt": "遵循关键帧动画Prompt结构: [过渡关系] + [保持一致的元素] + [自然运动]",
+    "extra_body.image": "关键帧URL数组，放在extra_body内而非顶层",
+    "extra_body.mode": "keyframes - 激活关键帧动画模式",
+    "num_frames": "121 = 8*15+1，符合8n+1约束，推荐默认值",
+    "frame_rate": "24，推荐默认值，时长约5秒"
+  },
+  "async_workflow": {
+    "step1_create": {
+      "description": "创建视频任务，返回video_id和task_id",
+      "response_fields": ["video_id", "task_id", "status"]
+    },
+    "step2_poll": {
+      "description": "轮询查询结果，建议间隔5秒",
+      "recommended_method": "GET https://apihub.agnes-ai.com/agnesapi?video_id=VIDEO_ID",
+      "compatibility_method": "GET https://apihub.agnes-ai.com/v1/videos/TASK_ID"
+    },
+    "step3_complete": {
+      "description": "当status为completed时，remixed_from_video_id为视频URL"
+    }
+  },
+  "skill_reference": "SKILL.md Section 8 (关键帧动画) + Section 9 (异步任务)"
+}

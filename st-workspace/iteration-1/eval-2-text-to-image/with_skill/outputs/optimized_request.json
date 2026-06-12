@@ -1,0 +1,60 @@
+{
+  "task_id": "test-eval-2-text-to-image",
+  "user_request": "帮我生成一张产品宣传图，要求是一个玻璃杯放在白色背景上，商业摄影风格，柔和灯光",
+  "skill_used": "st (多媒体创作技能 - 文生图)",
+  "model": "agnes-image-2.0-flash",
+
+  "prompt_optimization": {
+    "structure": "[主体] + [场景/背景] + [风格] + [光照] + [构图] + [质量要求]",
+    "original_prompt": "一个玻璃杯放在白色背景上，商业摄影风格，柔和灯光",
+    "optimized_prompt": "一只透明的高脚玻璃水杯，杯身晶莹剔透，水面清澈，放置在纯白色无缝背景上，商业产品摄影风格，柔和的柔光箱打光，光线均匀无强烈阴影，中心构图，浅景深虚化边缘，高分辨率，细节锐利，4K画质，专业级商业广告摄影"
+  },
+
+  "api_request": {
+    "method": "POST",
+    "url": "https://apihub.agnes-ai.com/v1/images/generations",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer $ANGES_AI_API_KEY"
+    },
+    "body": {
+      "model": "agnes-image-2.0-flash",
+      "prompt": "一只透明的高脚玻璃水杯，杯身晶莹剔透，水面清澈，放置在纯白色无缝背景上，商业产品摄影风格，柔和的柔光箱打光，光线均匀无强烈阴影，中心构图，浅景深虚化边缘，高分辨率，细节锐利，4K画质，专业级商业广告摄影",
+      "size": "1024x768",
+      "extra_body": {
+        "response_format": "url"
+      }
+    }
+  },
+
+  "expected_response": {
+    "description": "API 返回生成图片的 URL 或 Base64 数据",
+    "success_format": {
+      "data": [
+        {
+          "url": "https://apihub.agnes-ai.com/storage/generated/image_xxxxx.png"
+        }
+      ]
+    },
+    "error_handling": "若返回 400 错误，检查 response_format 是否在 extra_body 内（非顶层），或 prompt 是否过长"
+  },
+
+  "skill_behavior_notes": {
+    "workflow": "文生图（agnes-image-2.0-flash）",
+    "key_rules": [
+      "不需要传 image 字段（文生图专用）",
+      "不需要传 tags 字段",
+      "response_format 必须放在 extra_body 中",
+      "返回 data[0].url 或 data[0].b64_json",
+      "图片生成可能需要数秒到几十秒，建议设置 60s-360s 超时"
+    ],
+    "prompt_optimization_applied": [
+      "[主体] - 透明高脚玻璃水杯，杯身晶莹剔透，水面清澈",
+      "[场景/背景] - 纯白色无缝背景",
+      "[风格] - 商业产品摄影风格，专业级商业广告摄影",
+      "[光照] - 柔和的柔光箱打光，光线均匀无强烈阴影",
+      "[构图] - 中心构图，浅景深虚化边缘",
+      "[质量要求] - 高分辨率，细节锐利，4K画质"
+    ]
+  }
+}
