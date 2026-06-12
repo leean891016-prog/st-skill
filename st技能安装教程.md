@@ -6,15 +6,24 @@
 
 ## 第一步：获取技能文件
 
-你收到的 `st` 技能文件夹包含以下文件：
+### 从 GitHub 下载
+
+1. 打开仓库：https://github.com/leean891016-prog/st-skill
+2. 点击绿色 **Code** 按钮
+3. 选择 **Download ZIP**
+4. 解压下载的文件
+
+解压后你会得到 `st-skill-main` 文件夹，包含：
 
 ```
 st/
 ├── SKILL.md          ← 技能说明文档（核心）
-├── evals/
-│   └── evals.json    ← 测试数据（可选，不需要也可用）
-└── setup.sh          ← 一键配置脚本
+├── setup.sh          ← 一键配置脚本
+├── evals/            ← 测试数据（可选）
+└── README.md         ← 快速上手指南
 ```
+
+> **注意**：需要的是 `st/` 子文件夹里的内容（SKILL.md、setup.sh、evals/），不是整个仓库。
 
 ---
 
@@ -37,13 +46,19 @@ mkdir -p ~/.claude/skills/st
 
 ### 2.3 把文件放进去
 
-- **如果你收到的是压缩包**：先解压，然后把解压后的所有文件（`SKILL.md`、`evals/`、`setup.sh`）复制/拖到 `~/.claude/skills/st/` 目录下
+从解压后的文件夹中，把以下文件/文件夹复制到 `~/.claude/skills/st/`：
 
-- **检查是否放好**：在终端运行以下命令，应该能看到文件列表：
-  ```bash
-  ls ~/.claude/skills/st/SKILL.md ~/.claude/skills/st/setup.sh
-  ```
-  如果显示了文件路径，说明放对了。
+- `SKILL.md`
+- `setup.sh`
+- `evals/`
+
+**检查是否放好**：在终端运行以下命令，应该能看到文件列表：
+
+```bash
+ls ~/.claude/skills/st/SKILL.md ~/.claude/skills/st/setup.sh
+```
+
+如果显示了文件路径，说明放对了。
 
 ---
 
@@ -75,7 +90,7 @@ API Key:
 此时：
 
 1. **找到你的 Agnes AI API Key**（格式类似 `sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`）
-   - 如果你的 API Key 在某个笔记/文档里，直接复制（`Command + C`）
+   - 在你的 Agnes AI 账户面板中复制
 2. **粘贴到终端**：直接粘贴（`Command + V`），粘贴时**不会显示任何字符**，这是正常的
 3. 按 **回车键（Enter）**
 
@@ -185,6 +200,6 @@ ls ~/.claude/skills/st/SKILL.md
 
 整个安装过程只需要 **3 步**：
 
-1. 把文件放到 `~/.claude/skills/st/`
+1. 从 GitHub 下载并解压，把文件放到 `~/.claude/skills/st/`
 2. 运行 `bash ~/.claude/skills/st/setup.sh`，粘贴 API Key
 3. 重启 Claude，直接用！
